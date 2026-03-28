@@ -1,0 +1,425 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base styles */
+* {
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background-color: #0f172a;
+  color: #e2e8f0;
+}
+
+/* Dark scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.5);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.5);
+}
+
+/* Firefox scrollbar */
+* {
+  scrollbar-color: rgba(148, 163, 184, 0.3) rgba(15, 23, 42, 0.5);
+  scrollbar-width: thin;
+}
+
+/* Leaflet map dark theme overrides */
+.leaflet-container {
+  background-color: #1e293b;
+}
+
+.leaflet-tile-pane {
+  filter: invert(0.95) hue-rotate(200deg) saturate(0.8);
+}
+
+.leaflet-popup {
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+}
+
+.leaflet-popup-content {
+  color: #e2e8f0;
+  font-family: 'Inter', sans-serif;
+}
+
+.leaflet-popup-tip {
+  background-color: #1e293b;
+  border: 1px solid #334155;
+}
+
+.leaflet-container a.leaflet-popup-close-button {
+  color: #94a3b8;
+}
+
+.leaflet-container a.leaflet-popup-close-button:hover {
+  color: #e2e8f0;
+}
+
+/* Pulse animations for active calls */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7),
+                inset 0 0 0 0 rgba(34, 197, 94, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(34, 197, 94, 0),
+                inset 0 0 0 1px rgba(34, 197, 94, 0.2);
+  }
+}
+
+@keyframes pulse-soft {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes pulse-border {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(59, 130, 246, 0.8);
+  }
+}
+
+@keyframes slide-in-top {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scale-in {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes bounce-in {
+  0% {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  70% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+@keyframes waveform {
+  0%, 100% {
+    height: 20%;
+  }
+  25% {
+    height: 60%;
+  }
+  50% {
+    height: 40%;
+  }
+  75% {
+    height: 80%;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes count-up {
+  from {
+    counter-increment: none;
+  }
+}
+
+/* Custom utility classes */
+.pulse-glow {
+  animation: pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.pulse-soft {
+  animation: pulse-soft 3s ease-in-out infinite;
+}
+
+.pulse-border {
+  animation: pulse-border 2s ease-in-out infinite;
+}
+
+.slide-in-top {
+  animation: slide-in-top 0.4s ease-out;
+}
+
+.fade-in {
+  animation: fade-in 0.3s ease-in;
+}
+
+.scale-in {
+  animation: scale-in 0.3s ease-out;
+}
+
+.bounce-in {
+  animation: bounce-in 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.gradient-shift {
+  background-size: 200% 200%;
+  animation: gradient-shift 8s ease infinite;
+}
+
+.shimmer {
+  background: linear-gradient(
+    to right,
+    #1e293b 0%,
+    #334155 50%,
+    #1e293b 100%
+  );
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite;
+}
+
+.waveform-bar {
+  animation: waveform 0.6s ease-in-out infinite;
+  width: 3px;
+  background: linear-gradient(180deg, #3b82f6 0%, #06b6d4 100%);
+  border-radius: 2px;
+}
+
+.float {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Glass morphism effects */
+.glass {
+  background: rgba(30, 41, 59, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.glass-light {
+  background: rgba(148, 163, 184, 0.1);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(148, 163, 184, 0.15);
+}
+
+.glass-dark {
+  background: rgba(15, 23, 42, 0.9);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+/* Gradient backgrounds */
+.gradient-primary {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+}
+
+.gradient-blue {
+  background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+}
+
+.gradient-gold {
+  background: linear-gradient(135deg, #b8860b 0%, #654321 100%);
+}
+
+.gradient-accent {
+  background: linear-gradient(135deg, #0891b2 0%, #0f172a 100%);
+}
+
+/* Glow effects */
+.glow-blue {
+  box-shadow: 0 0 30px rgba(59, 130, 246, 0.3);
+}
+
+.glow-green {
+  box-shadow: 0 0 30px rgba(34, 197, 94, 0.3);
+}
+
+.glow-red {
+  box-shadow: 0 0 30px rgba(239, 68, 68, 0.3);
+}
+
+.glow-gold {
+  box-shadow: 0 0 30px rgba(252, 186, 25, 0.3);
+}
+
+/* Card styling */
+.card {
+  @apply bg-slate-800 rounded-xl border border-slate-700 shadow-lg;
+}
+
+.card-hover {
+  @apply transition-all duration-300 hover:shadow-2xl hover:border-slate-600 hover:bg-slate-700;
+}
+
+/* Button styling */
+.btn-primary {
+  @apply px-6 py-3 bg-yellow-500 text-slate-900 font-semibold rounded-lg transition-all duration-200 hover:bg-yellow-400 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+.btn-secondary {
+  @apply px-6 py-3 bg-slate-700 text-white font-semibold rounded-lg transition-all duration-200 hover:bg-slate-600 active:scale-95;
+}
+
+.btn-tertiary {
+  @apply px-6 py-3 bg-transparent text-slate-400 font-semibold rounded-lg border border-slate-600 transition-all duration-200 hover:text-white hover:border-slate-500 active:scale-95;
+}
+
+.btn-small {
+  @apply px-3 py-1.5 text-sm font-medium rounded transition-all duration-200;
+}
+
+/* Badge styling */
+.badge {
+  @apply inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium;
+}
+
+.badge-success {
+  @apply bg-green-900/40 text-green-300;
+}
+
+.badge-warning {
+  @apply bg-yellow-900/40 text-yellow-300;
+}
+
+.badge-danger {
+  @apply bg-red-900/40 text-red-300;
+}
+
+.badge-info {
+  @apply bg-blue-900/40 text-blue-300;
+}
+
+/* Typography */
+.text-heading-1 {
+  @apply text-4xl font-bold tracking-tight;
+}
+
+.text-heading-2 {
+  @apply text-3xl font-bold tracking-tight;
+}
+
+.text-heading-3 {
+  @apply text-2xl font-semibold tracking-tight;
+}
+
+.text-heading-4 {
+  @apply text-xl font-semibold;
+}
+
+.text-body {
+  @apply text-base text-slate-300;
+}
+
+.text-caption {
+  @apply text-sm text-slate-400;
+}
+
+/* Focus states for accessibility */
+.focus-ring {
+  @apply outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-slate-900;
+}
+
+/* Responsive utilities */
+@media (max-width: 768px) {
+  .hide-mobile {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .hide-desktop {
+    display: none;
+  }
+}
+
+/* Animation delays */
+.delay-100 {
+  animation-delay: 100ms;
+}
+
+.delay-200 {
+  animation-delay: 200ms;
+}
+
+.delay-300 {
+  animation-delay: 300ms;
+}
+
+.delay-400 {
+  animation-delay: 400ms;
+}
+
+.delay-500 {
+  animation-delay: 500ms;
+}
